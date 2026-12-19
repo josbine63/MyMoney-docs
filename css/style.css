@@ -349,3 +349,69 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* Défilement doux vers les articles du guide et les sections du menu */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Cartes cliquables : elles mènent à l'article du guide correspondant */
+a.feature-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a.feature-card:hover h3,
+a.feature-card:focus-visible h3 {
+    color: var(--primary-color);
+}
+
+a.feature-card:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Laisse la place à la barre de navigation fixe quand on arrive sur un article ou une section */
+.guide-article,
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+/* Article atteint depuis une carte de fonctionnalité : brève mise en évidence */
+.guide-article:target {
+    animation: guide-highlight 1.6s ease-out;
+}
+
+@keyframes guide-highlight {
+    from { box-shadow: 0 0 0 3px var(--primary-color); }
+    to { box-shadow: var(--card-shadow); }
+}
+
+/* Bandeau de la suite MyApps, au début de la page, avec un lien vers l'index de toutes les documentations */
+.suite-banner {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--background);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.suite-banner a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.suite-banner a:hover,
+.suite-banner a:focus-visible {
+    text-decoration: underline;
+}
